@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PackStudy AI - NC State Academic Companion</title>
+    <!-- Tailwind CSS for NC State Red/White/Black Branding -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ncsuRed: '#CC0000',
+                        ncsuDarkRed: '#990000',
+                        ncsuBlack: '#000000',
+                        ncsuGray: '#F2F2F2',
+                        ncsuDarkGray: '#333333'
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-100 text-ncsuDarkGray font-sans min-h-screen flex flex-col">
+
+    <!-- TOP HEADER -->
+    <header class="bg-ncsuRed text-white shadow-md">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <i class="fa-solid font-bold text-2xl fa-wolf-pack-battalion"></i>
+                <h1 class="text-2xl font-extrabold tracking-tight">PackStudy AI</h1>
+                <span class="bg-ncsuBlack text-white text-xs px-2 py-1 rounded font-semibold">NC State LMS & OpenClaw Connected</span>
+            </div>
+            <div class="flex items-center space-x-4">
+                <div class="text-right text-xs">
+                    <p class="font-bold">Logged in as: student@ncsu.edu</p>
+                    <p class="text-red-200">System: WolfWare / Moodle / Canvas Sync Active</p>
+                </div>
+                <button onclick="triggerSync()" class="bg-ncsuBlack hover:bg-ncsuDarkGray text-white text-xs px-3 py-2 rounded font-bold transition flex items-center gap-1">
+                    <i class="fa-solid fa-rotate"></i> Sync LMS & Google
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTAINER WITH NAVIGATION SIDEBAR -->
+    <div class="flex-grow max-w-7xl w-full mx-auto px-4 py-6 flex gap-6">
+
+        <!-- NAVIGATION SIDEBAR -->
+        <aside class="w-1/4 bg-white rounded-lg shadow-sm p-4 flex flex-col gap-2">
+            <div class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Core AI Functions</div>
+            <button onclick="switchTab('dashboard')" id="nav-dashboard" class="nav-btn text-left px-3 py-2 rounded-md font-medium text-ncsuRed bg-red-50 flex items-center gap-2">
+                <i class="fa-solid fa-chart-line w-5"></i> Dashboard
+            </button>
+            <button onclick="switchTab('lecture-notes')" id="nav-lecture-notes" class="nav-btn text-left px-3 py-2 rounded-md font-medium hover:bg-gray-100 flex items-center gap-2">
+                <i class="fa-solid fa-pen-nib w-5"></i> Lecture Note Taker
+            </button>
+            <button onclick="switchTab('update-notes')" id="nav-update-notes" class="nav-btn text-left px-3 py-2 rounded-md font-medium hover:bg-gray-100 flex items-center gap-2">
+                <i class="fa-solid fa-file-pen w-5"></i> Note Updater & Drive Sync
+            </button>
+            <button onclick="switchTab('practice-tests')" id="nav-practice-tests" class="nav-btn text-left px-3 py-2 rounded-md font-medium hover:bg-gray-100 flex items-center gap-2">
+                <i class="fa-solid fa-list-check w-5"></i> Practice Test Generator
+            </button>
+            <button onclick="switchTab('study-plan')" id="nav-study-plan" class="nav-btn text-left px-3 py-2 rounded-md font-medium hover:bg-gray-100 flex items-center gap-2">
+                <i class="fa-solid fa-brain w-5"></i> Adaptive Study Plan
+            </button>
+            <button onclick="switchTab('homework-scheduler')" id="nav-homework-scheduler" class="nav-btn text-left px-3 py-2 rounded-md font-medium hover:bg-gray-100 flex items-center gap-2">
+                <i class="fa-solid fa-calendar-check w-5"></i> Homework Scheduler
+            </button>
+            <button onclick="switchTab('extracurricular')" id="nav-extracurricular" class="nav-btn text-left px-3 py-2 rounded-md font-medium hover:bg-gray-100 flex items-center gap-2">
+                <i class="fa-solid fa-users w-5"></i> NC State Events & Clubs
+            </button>
+            <button onclick="switchTab('gmail-organizer')" id="nav-gmail-organizer" class="nav-btn text-left px-3 py-2 rounded-md font-medium hover:bg-gray-100 flex items-center gap-2">
+                <i class="fa-solid fa-envelope w-5"></i> Gmail & Digest Parsing
+            </button>
+
+            <div class="mt-auto pt-4 border-t border-gray-200 text-xs text-gray-500">
+                <p class="font-bold text-gray-700 mb-1"><i class="fa-solid fa-shield-halved text-ncsuRed"></i> Academic Integrity Safeguard</p>
+                <p>Ensures compliance with NC State Code of Student Conduct & DELTA Generative AI guidelines.</p>
+            </div>
+        </aside>
+
+        <!-- CONTENT AREA -->
+        <main class="w-3/4 bg-white rounded-lg shadow-sm p-6">
+
+            <!-- 1. DASHBOARD OVERVIEW -->
+            <section id="tab-dashboard" class="tab-content">
+                <h2 class="text-2xl font-bold text-ncsuBlack mb-2">WolfPack Academic Dashboard</h2>
+                <p class="text-sm text-gray-600 mb-6">Connected via OpenClaw to Google Workspace and NC State LMS (Moodle & Canvas).</p>
+
+                <div class="grid grid-cols-3 gap-4 mb-6">
+                    <div class="border border-gray-200 rounded-lg p-4 bg-gray-50">
+                        <span class="text-xs font-bold text-gray-500 uppercase">Connected Google Drive</span>
+                        <p class="text-xl font-bold text-ncsuBlack mt-1">12 Class Folders</p>
+                        <p class="text-xs text-green-600 mt-1"><i class="fa-solid fa-check"></i> Auto-organized via OpenClaw</p>
+                    </div>
+                    <div class="border border-gray-200 rounded-lg p-4 bg-gray-50">
+                        <span class="text-xs font-bold text-gray-500 uppercase">Upcoming Due Dates</span>
+                        <p class="text-xl font-bold text-ncsuRed mt-1">3 Assignments</p>
+                        <p class="text-xs text-gray-500 mt-1">Fetched from Canvas / Moodle API</p>
+                    </div>
+                    <div class="border border-gray-200 rounded-lg p-4 bg-gray-50">
+                        <span class="text-xs font-bold text-gray-500 uppercase">Knowledge Mastery</span>
+                        <p class="text-xl font-bold text-ncsuBlack mt-1">78% Mastery Score</p>
+                        <p class="text-xs text-blue-600 mt-1">Adaptive AI Assessment Active</p>
+                    </div>
+                </div>
+
+                <div class="bg-red-50 border-l-4 border-ncsuRed p-4 rounded mb-6">
+                    <h3 class="font-bold text-ncsuDarkRed text-sm flex items-center gap-2">
+                        <i class="fa-solid fa-triangle-exclamation"></i> AI Integrity Policy Enforcement
+                    </h3>
+                    <p class="text-xs text-gray-700 mt-1">
+                        PackStudy AI will <strong>never write answers, complete homework assignments, or generate quiz responses</strong> on your behalf. All OpenClaw calendar modifications, drive file updates, and study plan exports <strong>require explicit student approval</strong> before execution.
+                    </p>
+                </div>
+            </section>
+
+            <!-- 2. LECTURE NOTE TAKER -->
+            <section id="tab-lecture-notes" class="tab-content hidden">
+                <h2 class="text-2xl font-bold text-ncsuBlack mb-2">Lecture Note Taker</h2>
+                <p class="text-sm text-gray-600 mb-4">Paste live transcriptions, raw notes, or audio transcripts from Moodle/Panopto lectures.</p>
+                
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 mb-1">Select Course</label>
+                        <select class="w-full border border-gray-300 p-2 rounded text-sm">
+                            <option>CSC 316 - Data Structures & Algorithms (Canvas)</option>
+                            <option>ECE 209 - Computer Architecture (Moodle)</option>
+                            <option>ST 370 - Probability & Statistics (Moodle)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 mb-1">Raw Lecture Transcript / Input</label>
+                        <textarea class="w-full border border-gray-300 p-2 rounded text-sm h-32" placeholder="Paste instructor transcripts, Panopto text, or bullet points here..."></textarea>
+                    </div>
+                    <button onclick="processLectureNotes()" class="bg-ncsuRed text-white px-4 py-2 rounded text-sm font-bold hover:bg-ncsuDarkRed">
+                        Generate Structured Study Notes (Gemini)
+                    </button>
+                    
+                    <div id="lecture-output" class="hidden border border-gray-200 rounded p-4 bg-gray-50 mt-4">
+                        <h4 class="font-bold text-sm mb-2 text-ncsuBlack">Gemini Structured Summary:</h4>
+                        <div class="text-xs space-y-2 text-gray-700">
+                            <p><strong>Key Concepts:</strong> Binary Search Trees, Self-Balancing AVL Rotations.</p>
+                            <p><strong>Key Terms Defined:</strong> Height-Balance Property ($|h_L - h_R| \le 1$).</p>
+                            <p><strong>Follow-Up Questions:</strong> What is the time complexity of a double rotation?</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-gray-300 flex justify-end">
+                            <button onclick="requestApproval('Save structured notes to Google Drive under /PackStudy/CSC316/Notes/')" class="bg-ncsuBlack text-white px-3 py-1.5 rounded text-xs font-bold">
+                                Save to Google Drive via OpenClaw
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. NOTE UPDATER & DRIVE SYNC -->
+            <section id="tab-update-notes" class="tab-content hidden">
+                <h2 class="text-2xl font-bold text-ncsuBlack mb-2">Note Updater & Drive Sync</h2>
+                <p class="text-sm text-gray-600 mb-4">Merge new slides, lab files, and syllabus updates into existing Google Drive notes.</p>
+
+                <div class="border border-dashed border-gray-300 p-6 rounded text-center mb-4 bg-gray-50">
+                    <i class="fa-solid fa-cloud-arrow-up text-3xl text-gray-400 mb-2"></i>
+                    <p class="text-xs text-gray-600">Select Google Drive file linked via OpenClaw to update</p>
+                    <button class="mt-2 text-xs bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-1 px-3 rounded">
+                        Browse Drive Folders
+                    </button>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 mb-1">Additional Supplementary Material / Clarifications</label>
+                    <textarea class="w-full border border-gray-300 p-2 rounded text-sm h-24" placeholder="Enter new concepts from office hours or revised instructor slides..."></textarea>
+                </div>
+                <button onclick="requestApproval('Update Google Doc \'CSC_316_Master_Notes\' with 3 new diagrams and revised balance factor formulas.')" class="mt-4 bg-ncsuRed text-white px-4 py-2 rounded text-sm font-bold hover:bg-ncsuDarkRed">
+                    Synthesize & Request Drive Update
+                </button>
+            </section>
+
+            <!-- 4. PRACTICE TEST GENERATOR -->
+            <section id="tab-practice-tests" class="tab-content hidden">
+                <h2 class="text-2xl font-bold text-ncsuBlack mb-2">Practice Test Generator</h2>
+                <p class="text-sm text-gray-600 mb-4">Gemini builds custom practice questions based on your specific LMS course files.</p>
+
+                <div class="bg-yellow-50 border-l-4 border-yellow-500 p-3 rounded mb-4 text-xs text-yellow-800">
+                    <strong>Integrity Guard Active:</strong> Questions generated here are strictly for self-assessment. Answers include full explanations and citations to course material to encourage active mastery.
+                </div>
+
+                <div class="grid grid-cols-2 gap-4 mb-4">
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 mb-1">Format</label>
+                        <select class="w-full border border-gray-300 p-2 rounded text-sm">
+                            <option>Multiple Choice & Conceptual Verification</option>
+                            <option>Free Response / Short Answer Prompts</option>
+                            <option>Code Analysis / Mathematical Proofs</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 mb-1">Difficulty</label>
+                        <select class="w-full border border-gray-300 p-2 rounded text-sm">
+                            <option>Standard Exam Level</option>
+                            <option>Challenging / Conceptual Focus</option>
+                            <option>Review / Basic Definitions</option>
+                        </select>
+                    </div>
+                </div>
+                <button onclick="generatePracticeTest()" class="bg-ncsuRed text-white px-4 py-2 rounded text-sm font-bold hover:bg-ncsuDarkRed">
+                    Build Practice Test
+                </button>
+
+                <div id="practice-test-output" class="hidden mt-4 space-y-4">
+                    <div class="border border-gray-200 p-3 rounded bg-gray-50">
+                        <p class="text-xs font-bold text-ncsuBlack">Question 1: What is the worst-case space complexity of an AVL Tree deletion?</p>
+                        <div class="mt-2 space-y-1 text-xs">
+                            <label class="flex items-center gap-2"><input type="radio" name="q1"> O(1)</label>
+                            <label class="flex items-center gap-2"><input type="radio" name="q1"> O(log n)</label>
+                            <label class="flex items-center gap-2"><input type="radio" name="q1"> O(n)</label>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5. ADAPTIVE STUDY PLAN -->
+            <section id="tab-study-plan" class="tab-content hidden">
+                <h2 class="text-2xl font-bold text-ncsuBlack mb-2">Adaptive Study Plan</h2>
+                <p class="text-sm text-gray-600 mb-4">Gemini dynamically updates your study schedule as your comprehension improves or drops.</p>
+
+                <div class="space-y-3 mb-4">
+                    <div class="flex justify-between items-center p-3 border border-gray-200 rounded">
+                        <div>
+                            <p class="text-sm font-bold">Concept: Graph Traversals (BFS/DFS)</p>
+                            <p class="text-xs text-gray-500">Last Practice Accuracy: 90%</p>
+                        </div>
+                        <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded font-bold">High Understanding</span>
+                    </div>
+                    <div class="flex justify-between items-center p-3 border border-gray-200 rounded">
+                        <div>
+                            <p class="text-sm font-bold">Concept: Dynamic Programming / Knapsack</p>
+                            <p class="text-xs text-gray-500">Last Practice Accuracy: 45%</p>
+                        </div>
+                        <span class="bg-red-100 text-red-800 text-xs px-2 py-1 rounded font-bold">Needs Review</span>
+                    </div>
+                </div>
+                <button onclick="requestApproval('Schedule 2x Adaptive Review Blocks for Dynamic Programming on Google Calendar (Thu 4pm, Fri 2pm)')" class="bg-ncsuRed text-white px-4 py-2 rounded text-sm font-bold hover:bg-ncsuDarkRed">
+                    Re-Optimize Schedule & Add to Google Calendar
+                </button>
+            </section>
+
+            <!-- 6. HOMEWORK SCHEDULER -->
+            <section id="tab-homework-scheduler" class="tab-content hidden">
+                <h2 class="text-2xl font-bold text-ncsuBlack mb-2">Homework & Assignment Scheduler</h2>
+                <p class="text-sm text-gray-600 mb-4">Pulls deadlines directly from Canvas & Moodle calendars.</p>
+
+                <div class="border border-gray-200 rounded divide-y divide-gray-200 mb-4 text-xs">
+                    <div class="p-3 flex justify-between items-center">
+                        <div>
+                            <span class="font-bold text-sm block">CSC 316 - Project 2</span>
+                            <span class="text-gray-500">Due: Nov 14, 2026 at 11:59 PM (Canvas)</span>
+                        </div>
+                        <button onclick="requestApproval('Create multi-day study blocks on Google Calendar for CSC 316 Project 2')" class="bg-ncsuBlack text-white px-2.5 py-1 rounded font-bold">
+                            Schedule Study Blocks
+                        </button>
+                    </div>
+                    <div class="p-3 flex justify-between items-center">
+                        <div>
+                            <span class="font-bold text-sm block">ST 370 - WebAssign 8</span>
+                            <span class="text-gray-500">Due: Nov 16, 2026 at 11:59 PM (Moodle)</span>
+                        </div>
+                        <button onclick="requestApproval('Create study block on Google Calendar for ST 370 WebAssign')" class="bg-ncsuBlack text-white px-2.5 py-1 rounded font-bold">
+                            Schedule Study Blocks
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 7. EXTRA CURRICULAR SCHEDULER -->
+            <section id="tab-extracurricular" class="tab-content hidden">
+                <h2 class="text-2xl font-bold text-ncsuBlack mb-2">NC State Extracurricular Scheduler</h2>
+                <p class="text-sm text-gray-600 mb-4">Connects with Get Involved at NC State, student organizations, and campus events.</p>
+
+                <div class="space-y-3 mb-4">
+                    <div class="p-3 border border-gray-200 rounded flex justify-between items-center">
+                        <div>
+                            <p class="font-bold text-sm">HackPack Planning Meeting</p>
+                            <p class="text-xs text-gray-500">Thu, Nov 12 • 6:00 PM - 7:30 PM • EB2 1025</p>
+                        </div>
+                        <button onclick="requestApproval('Add HackPack Meeting to Google Calendar on Nov 12 at 6:00 PM')" class="bg-ncsuRed text-white px-3 py-1 rounded text-xs font-bold">
+                            Add to Calendar
+                        </button>
+                    </div>
+                    <div class="p-3 border border-gray-200 rounded flex justify-between items-center">
+                        <div>
+                            <p class="font-bold text-sm">Wolfpack Intramural Basketball Game</p>
+                            <p class="text-xs text-gray-500">Sun, Nov 15 • 4:00 PM • Carmichael Gym</p>
+                        </div>
+                        <button onclick="requestApproval('Add Intramural Game to Google Calendar on Nov 15 at 4:00 PM')" class="bg-ncsuRed text-white px-3 py-1 rounded text-xs font-bold">
+                            Add to Calendar
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 8. GMAIL ORGANIZER -->
+            <section id="tab-gmail-organizer" class="tab-content hidden">
+                <h2 class="text-2xl font-bold text-ncsuBlack mb-2">Gmail Digest & Action Item Extractor</h2>
+                <p class="text-sm text-gray-600 mb-4">OpenClaw scans student emails for official university notices, syllabus changes, and professor updates.</p>
+
+                <button onclick="scanGmail()" class="bg-ncsuRed text-white px-4 py-2 rounded text-sm font-bold hover:bg-ncsuDarkRed mb-4">
+                    Scan Inbox via OpenClaw
+                </button>
+
+                <div id="gmail-output" class="hidden border border-gray-200 rounded p-4 bg-gray-50 space-y-3 text-xs">
+                    <div class="p-2 bg-white rounded border border-gray-200">
+                        <span class="font-bold text-ncsuRed">[Syllabus Change]</span> <strong>Prof. Smith (CSC 316):</strong> Midterm 2 date moved to next Wednesday.
+                        <div class="mt-2">
+                            <button onclick="requestApproval('Update Google Calendar: Move CSC 316 Midterm 2 to next Wednesday at 10:15 AM')" class="bg-ncsuBlack text-white px-2 py-1 rounded text-xs">
+                                Apply Calendar Change
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- HUMAN-IN-THE-LOOP APPROVAL MODAL -->
+    <div id="approval-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden z-50">
+        <div class="bg-white rounded-lg p-6 max-w-md w-full shadow-xl">
+            <div class="flex items-center gap-3 text-ncsuRed mb-3">
+                <i class="fa-solid fa-user-check text-2xl"></i>
+                <h3 class="text-lg font-bold text-ncsuBlack">Student Authorization Required</h3>
+            </div>
+            <p class="text-xs text-gray-600 mb-4">
+                OpenClaw is attempting to make changes to your external services (Google Drive / Calendar / Gmail) on behalf of Gemini AI. Please review the action below:
+            </p>
+            <div id="modal-action-text" class="bg-gray-100 p-3 rounded text-xs font-mono text-gray-800 mb-4 border border-gray-300">
+                Action text will appear here...
+            </div>
+            <div class="flex justify-end gap-2">
+                <button onclick="closeModal(false)" class="px-4 py-2 bg-gray-200 text-gray-700 text-xs rounded font-bold hover:bg-gray-300">
+                    Deny Action
+                </button>
+                <button onclick="closeModal(true)" class="px-4 py-2 bg-ncsuRed text-white text-xs rounded font-bold hover:bg-ncsuDarkRed">
+                    Approve & Execute
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-ncsuBlack text-white py-4 mt-auto text-center text-xs">
+        <p>PackStudy AI — Designed for North Carolina State University Students</p>
+        <p class="text-gray-400 mt-1">OpenClaw API Protocol • Gemini 1.5 Academic Integration • WolfWare LMS Compatible</p>
+    </footer>
+
+    <!-- INTERACTIVE SCRIPT -->
+    <script>
+        // Tab Switcher Logic
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.nav-btn').forEach(el => {
+                el.classList.remove('text-ncsuRed', 'bg-red-50');
+                el.classList.add('hover:bg-gray-100');
+            });
+
+            document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`nav-${tabId}`);
+            activeBtn.classList.add('text-ncsuRed', 'bg-red-50');
+            activeBtn.classList.remove('hover:bg-gray-100');
+        }
+
+        // Action Approval Modal Logic
+        let pendingAction = null;
+
+        function requestApproval(actionDescription) {
+            document.getElementById('modal-action-text').innerText = actionDescription;
+            document.getElementById('approval-modal').classList.remove('hidden');
+        }
+
+        function closeModal(approved) {
+            document.getElementById('approval-modal').classList.add('hidden');
+            if (approved) {
+                alert('Action Approved! OpenClaw successfully executed the request and updated your connected services.');
+            } else {
+                alert('Action Denied. No changes were made to your accounts.');
+            }
+        }
+
+        // Demo Actions
+        function triggerSync() {
+            alert('Connected via OpenClaw: Synchronized latest data from WolfWare, Moodle, Canvas, Google Calendar, and Gmail.');
+        }
+
+        function processLectureNotes() {
+            document.getElementById('lecture-output').classList.remove('hidden');
+        }
+
+        function generatePracticeTest() {
+            document.getElementById('practice-test-output').classList.remove('hidden');
+        }
+
+        function scanGmail() {
+            document.getElementById('gmail-output').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
